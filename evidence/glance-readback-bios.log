@@ -1,0 +1,58 @@
+Source: openstack image save of the private Glance image, snapshot boot on QEMU pc / SeaBIOS / IDE.
+DEFGHIJKLMsd: pci 0/0/0 cls=600
+sd: pci 0/1/0 cls=601
+sd: pci 0/1/1 cls=101
+sd: pci 0/1/3 cls=680
+sd: pci 0/2/0 cls=300
+sd: no AHCI controller found
+smp: mp-table fallback
+
+=== ewokos booting ===
+
+kernel: init kernel malloc     ... [OK]
+kernel: init sd                ... sd: ide pos=0 base=1f0 drv=a0
+[OK]
+kernel: load kernel config     ... [OK]
+kernel: remapping kernel mem   ... [OK]
+-----------------------------------------------------
+ ______           ______  _    _   ______  ______ 
+(  ___ \|\     /|(  __  )| \  / \ (  __  )(  ___ \
+| (__   | | _ | || |  | || (_/  / | |  | || (____
+|  __)  | |( )| || |  | ||  _  (  | |  | |(____  )
+| (___  | || || || |__| || ( \  \ | |__| |  ___) |
+(______/(_______)(______)|_/  \_/ (______)\______)
+
+  machine              x86
+  arch                 x86_64-4k
+  cores                4
+  kernel_timer_freq    1024
+  mem_offset           0x00100000
+  phy mem size         512 MB
+  usable mem size      511 MB
+  mmio_base            Phy:0xfd000000 V:0xa0000000 (32 MB)
+  kernel image         Phy:0x0010c000 ~ 0x00194000 (544 KB)
+  vsyscall info        Phy:0x00194000 ~ 0x00196000 (8 KB)
+  kernel page dir      Phy:0x00196000 ~ 0x001d6000 (256 KB)
+  allocable page dir   Phy:0x001d6000 ~ 0x002d6000 (1 MB)
+  kmalloc boot         Phy:0x002d6000 ~ 0x0055a000 (2 MB)
+  kmalloc window       V:0xa2000000 ~ 0xa8000000 (96 MB max)
+  sys_dma_base         Phy:0x0055a000 ~ 0x20000000 (506 MB)
+  allocable mem info   Phy:0x0055a000 ~ 0x20000000 (506 MB)
+  max proc num         128
+  max task total       512
+  max task per proc    64
+-----------------------------------------------------
+kernel: init kernel event      ... [OK]
+kernel: loading init ... [ok]
+kernel: start cores ... 0 1 2 3
++-----Ewok micro-kernel OS-----------------------+
+| https://github.com/MisaZhu/EwokOS.git          |
++------------------------------------------------+
+[/dev/tty0] login: root
+[/dev/tty0] password: ****
+[/dev/tty0:root]:/home/root# uname -a
+Ewok micro-kernel OS, x86, V 0.01
+[/dev/tty0:root]:/home/root# ls /
+bin         drivers     home        lost+found  tmp         
+dev         etc         lib         sbin        
+[/dev/tty0:root]:/home/root# 

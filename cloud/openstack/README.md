@@ -40,6 +40,6 @@ openstack console url show --serial ewokos-test
 
 ## 本次验证范围
 
-已在隔离的 Ubuntu 24.04 环境运行真实 Keystone 25.0.0、Glance 28.1.0 和 OpenStackClient 6.6.0。普通项目成员创建的镜像为 active/private，第二个项目查询结果为零；重复导入返回同一 ID。通过 Glance 下载后，QCOW2 与发行 VDI 逐扇区比对一致。目标云的 Nova 调度和远程串口仍需在实际计算节点验证。[Glance 验收记录](../../evidence/openstack-glance.log)
+已在隔离的 Ubuntu 24.04 环境运行真实 Keystone 25.0.0、Glance 28.1.0 和 OpenStackClient 6.6.0。普通项目成员创建的镜像为 active/private，第二个项目查询结果为零；重复导入返回同一 ID。通过 Glance 下载后，QCOW2 与发行 VDI 逐扇区比对一致。回读盘另在 SeaBIOS 下从 IDE 启动，成功登录并执行了 `uname -a` 和 `ls /`。目标云的 Nova 调度和远程串口仍需在实际计算节点验证。[Glance 验收记录](../../evidence/openstack-glance.log) · [脱敏 API 记录](../../evidence/glance-api-access.log) · [回读盘启动记录](../../evidence/glance-readback-bios.log)
 
 两款 ARM64 镜像都依赖独立的 `kernel8.img` 与 QEMU `virt` 的设备配置，桌面版还使用 `ramfb`。它们的根盘在本次发布中配合随包 QEMU 启动器使用；ARM64 OpenStack 实例尚未验证。

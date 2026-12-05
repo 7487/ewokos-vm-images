@@ -1,0 +1,5 @@
+Selected service access logs from the isolated acceptance run; IDs replaced, HTTP bodies omitted.
+Keystone 05/Dec/2026 06:38:16 UTC  POST /v3/auth/tokens  201
+Glance 05/Dec/2026 06:39:12 UTC  POST /v2/images  201
+Glance 05/Dec/2026 06:39:12 UTC  PUT /v2/images/[image-id]/file  204
+Glance 05/Dec/2026 06:39:14 UTC  GET /v2/images/[image-id]/file  200

@@ -37,10 +37,10 @@ bash cloud/run.sh "$family" "$HOME/ewokos-images"
 
 | 平台 | 已提供的入口 | 验证范围 |
 | --- | --- | --- |
-| GitHub Actions / Codespaces | [Release 开机工作流](https://github.com/7487/ewokos-vm-images/actions/workflows/release-boot.yml) · [创建 Codespace](https://codespaces.new/7487/ewokos-vm-images) | 工作流从公开 Release 下载并校验 ZIP，实际登录来宾，桌面版还检查 VNC 与图标；Codespaces 共用 Ubuntu 启动器 |
+| GitHub Actions / Codespaces | [Release 开机工作流](https://github.com/7487/ewokos-vm-images/actions/workflows/release-boot.yml) · [创建 Codespace](https://codespaces.new/7487/ewokos-vm-images) | [三个版本均在托管 Ubuntu 上通过](https://github.com/7487/ewokos-vm-images/actions/runs/47490174409)，包括登录与命令执行；桌面版另通过 VNC 与图标检查。Codespaces 共用启动器 |
 | AWS EC2 | [CloudFormation 模板和使用步骤](docs/public-cloud.md#aws-ec2) | 在 Ubuntu EC2 实例内运行 QEMU。模板通过静态校验，AWS 租户实机验收待完成 |
 | 阿里云 ECS / Azure VM | [Ubuntu cloud-init 配置和接入步骤](docs/public-cloud.md) | 使用厂商的实例初始化入口。配置通过 schema 校验，两个厂商的租户实机验收待完成 |
-| OpenStack | [将 x86-64 导入 Glance](cloud/openstack/README.md) | 真实 Keystone/Glance 已通过私有导入、项目隔离、重复导入和回读校验。Nova 租户实例调度待验证 |
+| OpenStack | [将 x86-64 导入 Glance](cloud/openstack/README.md) | 真实 Keystone/Glance 已通过私有导入、项目隔离、重复导入及[回读盘开机](evidence/glance-readback-bios.log)。Nova 租户实例调度待验证 |
 
 已有 Ubuntu 主机可直接用上面的命令。新建付费主机前可先通过 Codespaces 或 Actions 尝试。[云端桌面连接方法](cloud/README.md) · [从私有镜像到云市场的验收目标](docs/public-cloud.md#原生镜像和上架目标)
 
