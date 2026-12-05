@@ -1,0 +1,7 @@
+#cloud-config
+packages:
+  - git
+runcmd:
+  - [git, clone, --depth, "1", --branch, v2026.12.05, "https://github.com/7487/ewokos-vm-images.git", /opt/ewokos-lab]
+  - [bash, /opt/ewokos-lab/cloud/install-ubuntu.sh]
+  - [bash, /opt/ewokos-lab/cloud/fetch.sh, x86_64-pc, /opt/ewokos-lab-images]

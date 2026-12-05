@@ -1,0 +1,12 @@
+{
+  "name": "EwokOS QEMU",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "postCreateCommand": "bash cloud/install-ubuntu.sh",
+  "portsAttributes": {
+    "5901": {
+      "label": "EwokOS desktop VNC",
+      "onAutoForward": "ignore"
+    }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" }
+}

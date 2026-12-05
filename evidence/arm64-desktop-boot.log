@@ -1,0 +1,49 @@
+
+=== ewokos booting ===
+
+kernel: init kernel malloc     ... [OK]
+kernel: init sd                ... [OK]
+kernel: load kernel config     ... [OK]
+kernel: remapping kernel mem   ... [OK]
+-----------------------------------------------------
+ ______           ______  _    _   ______  ______ 
+(  ___ \|\     /|(  __  )| \  / \ (  __  )(  ___ \
+| (__   | | _ | || |  | || (_/  / | |  | || (____
+|  __)  | |( )| || |  | ||  _  (  | |  | |(____  )
+| (___  | || || || |__| || ( \  \ | |__| |  ___) |
+(______/(_______)(______)|_/  \_/ (______)\______)
+
+  machine              virt
+  arch                 aarch64-16k
+  cores                4
+  kernel_timer_freq    1024
+  mem_offset           0x0000000040000000
+  phy mem size         8192 MB
+  usable mem size      2048 MB
+  mmio_base            Phy:0x0000000008000000 V:0x00000040a0000000 (64 MB)
+  kernel image         Phy:0x000000004004c000 ~ 0x0000000040130000 (912 KB)
+  vsyscall info        Phy:0x0000000040130000 ~ 0x0000000040134000 (16 KB)
+  kernel page dir      Phy:0x0000000040134000 ~ 0x0000000040234000 (1024 KB)
+  allocable page dir   Phy:0x0000000040234000 ~ 0x0000000040438000 (2 MB)
+  kmalloc boot         Phy:0x0000000040438000 ~ 0x00000000406bc000 (2 MB)
+  kmalloc window       V:0x0000004080000000 ~ 0x00000040a0000000 (512 MB max)
+  sys_dma_base         Phy:0x00000000406bc000 ~ 0x00000000806bc000 (1024 MB)
+  allocable mem info   Phy:0x00000000406bc000 ~ 0x00000000c0000000 (2041 MB)
+  max proc num         128
+  max task total       512
+  max task per proc    64
+-----------------------------------------------------
+kernel: init kernel event      ... [OK]
+kernel: loading init ... [ok]
+kernel: start cores ... 0 1 2 3
++-----Ewok micro-kernel OS-----------------------+
+| https://github.com/MisaZhu/EwokOS.git          |
++------------------------------------------------+
+[/dev/tty0] login: root
+[/dev/tty0] password: ****
+[/dev/tty0:root]:/home/root# uname -a
+Ewok micro-kernel OS, virt, V 0.01
+[/dev/tty0:root]:/home/root# ls /
+apps        data        drivers     home        lost+found  tmp
+bin         dev         etc         lib         sbin        usr
+[/dev/tty0:root]:/home/root# 

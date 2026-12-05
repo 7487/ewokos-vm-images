@@ -1,0 +1,42 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Ubuntu 24.04 EC2 lab for the EwokOS v2026.12.05 QEMU images
+Parameters:
+  Subnet:
+    Type: AWS::EC2::Subnet::Id
+    Description: Existing subnet with internet egress and a route from your SSH client
+  SecurityGroup:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Existing group in the subnet VPC allowing SSH from your own source
+  KeyPair:
+    Type: AWS::EC2::KeyPair::KeyName
+  UbuntuAmi:
+    Type: 'AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>'
+    Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+Resources:
+  Host:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.large
+      ImageId: !Ref UbuntuAmi
+      KeyName: !Ref KeyPair
+      SubnetId: !Ref Subnet
+      SecurityGroupIds: [!Ref SecurityGroup]
+      MetadataOptions:
+        HttpTokens: required
+      UserData:
+        Fn::Base64: |
+          #cloud-config
+          packages:
+            - git
+          runcmd:
+            - [git, clone, --depth, "1", --branch, v2026.12.05, "https://github.com/7487/ewokos-vm-images.git", /opt/ewokos-lab]
+            - [bash, /opt/ewokos-lab/cloud/install-ubuntu.sh]
+            - [bash, /opt/ewokos-lab/cloud/fetch.sh, x86_64-pc, /opt/ewokos-lab-images]
+      Tags:
+        - Key: Name
+          Value: EwokOS QEMU lab
+Outputs:
+  InstanceId:
+    Value: !Ref Host
+  PrivateIp:
+    Value: !GetAtt Host.PrivateIp

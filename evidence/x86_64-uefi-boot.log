@@ -1,0 +1,85 @@
+BdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+[UEFI] ConOut reset=0x0000000000000000 setattr=0x0000000000000000
+
+[UEFI] EwokOS x86 bootloader
+[UEFI] firmware_rev=2.70
+[UEFI] searching KERNEL.ELF (SFS -> iso9660)...
+[UEFI] fs handles=1
+[UEFI] fs handles=1
+[UEFI] kernel.elf size=270312
+[UEFI] searching ROOTFS.IMG (SFS -> iso9660)...
+[UEFI] iso9660: BlockIo search ROOTFS.IMG
+[UEFI] iso9660: no 2048B BlockIo
+[UEFI] no ROOTFS.IMG (disk rootfs expected)
+[UEFI] kernel elf: phnum=2 entry=0x000000000010702a
+[UEFI] fixed load blocked by firmware, staging at 0x000000001de43000 (post-EBS copy to 0x0000000000100000)
+[UEFI] seg pa=0x0000000000100000 va=0x0000000000100000 memsz=29169
+[UEFI] seg pa=0x000000000010c000 va=0x000000008000c000 memsz=461120
+[UEFI] uefi_header at 0x0000000000107160
+[UEFI] madt copied: 0x000000001f778000 len=144
+[UEFI] gop info raw: 0x0000000000000000 0x0000000000000500 0x0000000000000320 0x0000000000000001 0x0000000000000000 0x0000000000000000 0x0000000000000000 0x0000000000000000 0x0000000000000500 0x00000000afafafaf
+[UEFI] gop sizeofinfo=0x0000000000000024
+[UEFI] gop fb=0x0000000080000000 1280x800
+[UEFI] bootinfo at 0x000000001de3d000 memmap entries=105 kernel=0x000000001de43000+510272
+[UEFI] exiting boot services...
+[UEFI] kernel relocated to 0x0000000000100000
+[UEFI] jumping to kernel at 0x0000000000107168
+Uboot: uefi bootinfo v3, firmware 20046, mem 510MB, fb 1280x800@32
+sd: pci 0/0/0 cls=600
+sd: pci 0/1/0 cls=601
+sd: pci 0/1/1 cls=101
+sd: pci 0/1/3 cls=680
+sd: pci 0/2/0 cls=300
+sd: no AHCI controller found
+smp: madt (uefi) 4 apic(s)
+
+=== ewokos booting ===
+
+kernel: init kernel malloc     ... [OK]
+kernel: init sd                ... sd: ide pos=0 base=1f0 drv=a0
+[OK]
+kernel: load kernel config     ... [OK]
+kernel: remapping kernel mem   ... [OK]
+-----------------------------------------------------
+ ______           ______  _    _   ______  ______ 
+(  ___ \|\     /|(  __  )| \  / \ (  __  )(  ___ \
+| (__   | | _ | || |  | || (_/  / | |  | || (____
+|  __)  | |( )| || |  | ||  _  (  | |  | |(____  )
+| (___  | || || || |__| || ( \  \ | |__| |  ___) |
+(______/(_______)(______)|_/  \_/ (______)\______)
+
+  machine              x86
+  arch                 x86_64-4k
+  cores                4
+  kernel_timer_freq    1024
+  mem_offset           0x00100000
+  phy mem size         510 MB
+  usable mem size      509 MB
+  mmio_base            Phy:0xfd000000 V:0xa0000000 (32 MB)
+  kernel image         Phy:0x0010c000 ~ 0x00194000 (544 KB)
+  vsyscall info        Phy:0x00194000 ~ 0x00196000 (8 KB)
+  kernel page dir      Phy:0x00196000 ~ 0x001d6000 (256 KB)
+  allocable page dir   Phy:0x001d6000 ~ 0x002d6000 (1 MB)
+  kmalloc boot         Phy:0x002d6000 ~ 0x0055a000 (2 MB)
+  kmalloc window       V:0xa2000000 ~ 0xa8000000 (96 MB max)
+  sys_dma_base         Phy:0x0055a000 ~ 0x1feb0000 (505 MB)
+  allocable mem info   Phy:0x0055a000 ~ 0x1feb0000 (505 MB)
+  max proc num         128
+  max task total       512
+  max task per proc    64
+-----------------------------------------------------
+kernel: init kernel event      ... [OK]
+kernel: loading init ... [ok]
+kernel: start cores ... 0 1 2 3
++-----Ewok micro-kernel OS-----------------------+
+| https://github.com/MisaZhu/EwokOS.git          |
++------------------------------------------------+
+[/dev/tty0] login: root
+[/dev/tty0] password: ****
+[/dev/tty0:root]:/home/root# uname -a
+Ewok micro-kernel OS, x86, V 0.01
+[/dev/tty0:root]:/home/root# ls /
+bin         drivers     home        lost+found  tmp         
+dev         etc         lib         sbin        
+[/dev/tty0:root]:/home/root# 
