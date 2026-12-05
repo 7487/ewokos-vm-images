@@ -1,0 +1,38 @@
+第一次开机，在 ext3 上复制一份配置文件
+
+[/dev/tty0] login: root
+[/dev/tty0] password: ****
+[/dev/tty0:root]:/home/root# uname -a
+Ewok micro-kernel OS, virt, V 0.01
+[/dev/tty0:root]:/home/root# ls /
+apps        data        drivers     home        lost+found  tmp
+bin         dev         etc         lib         sbin        usr
+[/dev/tty0:root]:/home/root# cp /etc/display.json /etc/testcopy.json
+[/dev/tty0:root]:/home/root# cat /etc/testcopy.json
+{
+    "width": 1280,
+    "height": 720,
+    "rotate": 0,
+    "depth": 32,
+    "logo": "/usr/system/images/logos/ewokos.png"
+}
+[/dev/tty0:root]:/home/root#
+
+重新开机，读取此前保存的副本
+
+[/dev/tty0] login: root
+[/dev/tty0] password: ****
+[/dev/tty0:root]:/home/root# uname -a
+Ewok micro-kernel OS, virt, V 0.01
+[/dev/tty0:root]:/home/root# ls /
+apps        data        drivers     home        lost+found  tmp
+bin         dev         etc         lib         sbin        usr
+[/dev/tty0:root]:/home/root# cat /etc/testcopy.json
+{
+    "width": 1280,
+    "height": 720,
+    "rotate": 0,
+    "depth": 32,
+    "logo": "/usr/system/images/logos/ewokos.png"
+}
+[/dev/tty0:root]:/home/root#

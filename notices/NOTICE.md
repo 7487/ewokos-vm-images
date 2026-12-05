@@ -8,6 +8,10 @@
 * `/bin/rx` 的 XMODEM/CRC 部分版权归 Georges Menie (2001–2010)，BSD 风格的条款与免责声明见 Source-file-notices.txt。OpenLibm 包含 Julia、FreeBSD msun、OpenBSD、FDLIBM 等贡献，授权与出处见 OpenLibm.md。zlib 来自 Jean-loup Gailly 和 Mark Adler，见 zlib.txt。
 * ARM64 使用 xPack GNU AArch64 Embedded GCC 14.2.1 与配套头文件编译。来宾链接使用 EwokOS 的 libewoksys、libgloss 和 libc 封装。x86-64 配方还使用 GCC 的 libgcc。编译器与 QEMU 均由宿主提供；随运行时可能适用的 GNU GCC Runtime Library Exception 3.1、新库与 libgloss 的多作者声明在 GCC-Runtime-Exception-3.1.txt、newlib.txt、libgloss.txt。
 
+## x86-64 控制台点阵字体
+
+“Ubuntu Mono derivative EwokOS PC Console Bitmap” 基于 Ubuntu Mono Bold，Copyright 2011 Canonical Ltd.，字体设计为 Dalton Maag Ltd.。x86 板级内核与 vgacond 的两个 fb_font.h 内嵌由上游栅格化的 95 个 ASCII 字形（8×16 像素）。该点阵沿用 Ubuntu Font Licence 1.0，原文见 Ubuntu-Font-Licence-1.0.txt。[Canonical 许可说明](https://canonical.com/legal/font-licence)
+
 ## 桌面图形、字体与网络
 
 * Portions of this software are copyright © 1996–2023 The FreeType Project (www.freetype.org). All rights reserved. 随附 FreeType-FTL.txt。This software is based in part on the work of the Independent JPEG Group. JPEG 组件也包含 libjpeg-turbo 贡献，完整条件见 JPEG-LICENSE.md 和 JPEG-README.ijg。libpng 的版权、免责声明及条件见 libpng.txt。

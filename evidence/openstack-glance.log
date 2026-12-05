@@ -1,0 +1,24 @@
+Environment: disposable local Ubuntu 24.04 container, no external network, no published ports.
+Client: project-scoped non-admin member. Keystone, Glance filesystem backend, SQLite.
+No errors were found on the image.
+210/3088 = 6.80% allocated, 0.00% fragmented, 0.00% compressed clusters
+Image end offset: 14090240
+Images are identical.
+正在创建 Glance 私有镜像 [image-id]
+image upload and exact byte readback: PASS
+No errors were found on the image.
+210/3088 = 6.80% allocated, 0.00% fragmented, 0.00% compressed clusters
+Image end offset: 14090240
+Images are identical.
+second import returned original image ID: PASS
+No errors were found on the image.
+210/3088 = 6.80% allocated, 0.00% fragmented, 0.00% compressed clusters
+Image end offset: 14090240
+Images are identical.
+{"architecture": "x86_64", "container_format": "bare", "disk_format": "qcow2", "hw_disk_bus": "ide", "hw_firmware_type": "bios", "hw_machine_type": "pc", "hw_serial_port_count": 1, "min_disk": 1, "min_ram": 512, "size": 14090240, "status": "active", "visibility": "private"}
+second project lists zero matching private images: PASS
+identity and image binaries supplied by Ubuntu packages
+glance-api 2:28.1.0-0ubuntu1.2
+keystone 2:25.0.0-0ubuntu1.6
+python3-openstackclient 6.6.0-0ubuntu2
+qemu-utils 1:8.2.2+ds-0ubuntu1.20
